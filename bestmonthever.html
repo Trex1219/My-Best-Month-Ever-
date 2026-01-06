@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Best Month Ever | December Immersive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ice:#d9faff;
+  --glow:#7df9ff;
+  --dark:#020824;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#020824;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ===== SCENE ===== */
+.scene{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.layer{
+  position:absolute;
+  width:120%;
+  height:120%;
+  top:-10%;
+  left:-10%;
+}
+
+/* Aurora */
+.aurora{
+  background:linear-gradient(120deg,#020824,#0b3c5d,#1a8cff,#0ff);
+  background-size:400% 400%;
+  animation:aurora 18s ease infinite;
+  filter:blur(60px);
+  opacity:.7;
+}
+
+@keyframes aurora{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Fog */
+.fog{
+  background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);
+  animation:fog 40s linear infinite;
+  opacity:.6;
+}
+
+@keyframes fog{
+  from{transform:translateX(-20%)}
+  to{transform:translateX(20%)}
+}
+
+/* ===== CURSOR GLOW ===== */
+.cursor{
+  position:fixed;
+  width:120px;
+  height:120px;
+  background:radial-gradient(circle,rgba(125,249,255,.35),transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  transform:translate(-50%,-50%);
+  z-index:1000;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  padding:25px;
+  text-align:center;
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,.06);
+  z-index:10;
+}
+
+header h1{
+  font-weight:900;
+  font-size:2.8em;
+  text-shadow:0 0 30px var(--glow);
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:140px 20px 20px;
+}
+
+.hero h2{
+  font-size:4.5em;
+  font-weight:900;
+  text-shadow:0 0 60px var(--glow);
+}
+
+.hero p{
+  max-width:760px;
+  font-size:1.3em;
+  margin:30px 0;
+  opacity:.95;
+}
+
+.hero button{
+  padding:18px 60px;
+  border:none;
+  border-radius:50px;
+  font-size:1.1em;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(45deg,#e0ffff,#7df9ff);
+  box-shadow:0 0 50px var(--glow);
+  transition:.4s;
+}
+
+.hero button:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 90px white;
+}
+
+/* ===== SECTION ===== */
+.section{
+  padding:120px 40px;
+  backdrop-filter:blur(18px);
+  background:rgba(255,255,255,.08);
+}
+
+.section h3{
+  text-align:center;
+  font-size:3em;
+  margin-bottom:80px;
+  text-shadow:0 0 40px var(--glow);
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:280px;
+  padding:35px;
+  background:rgba(255,255,255,.18);
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(125,249,255,.4);
+  transition:.5s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.25),transparent);
+  opacity:0;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-20px) scale(1.1);
+}
+
+.card:hover::after{
+  opacity:1;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown{
+  padding:140px 20px;
+  text-align:center;
+}
+
+.timer{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.time{
+  width:150px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,.2);
+  box-shadow:0 0 40px var(--glow);
+}
+
+.time h4{
+  font-size:3em;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:40px;
+  text-align:center;
+  background:rgba(0,0,0,.4);
+}
+
+/* ===== SNOW ===== */
+.snow{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{transform:translateY(120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="layer aurora"></div>
+  <div class="layer fog"></div>
+</div>
+
+<div class="cursor"></div>
+
+<header>
+  <h1>❄ BEST MONTH EVER ❄</h1>
+</header>
+
+<section class="hero">
+  <h2>WELCOME TO DECEMBER</h2>
+  <p>
+    Sebuah pengalaman musim dingin sinematik.
+    Cahaya, salju, dan harapan menyatu dalam bulan terbaik.
+  </p>
+  <button onclick="playSound()">ENTER THE WINTER</button>
+</section>
+
+<section class="section">
+  <h3>DECEMBER EXPERIENCE</h3>
+  <div class="cards">
+    <div class="card"><h4>❄ ICE WORLD</h4><p>Dingin yang indah dan tenang.</p></div>
+    <div class="card"><h4>🎄 FESTIVE GLOW</h4><p>Lampu, cahaya, dan kehangatan.</p></div>
+    <div class="card"><h4>✨ NEW BEGINNING</h4><p>Penutup dan awal yang sempurna.</p></div>
+  </div>
+</section>
+
+<section class="countdown">
+  <h3>NEW YEAR COUNTDOWN</h3>
+  <div class="timer">
+    <div class="time"><h4 id="d">00</h4><p>Days</p></div>
+    <div class="time"><h4 id="h">00</h4><p>Hours</p></div>
+    <div class="time"><h4 id="m">00</h4><p>Minutes</p></div>
+    <div class="time"><h4 id="s">00</h4><p>Seconds</p></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 • December Immersive Experience
+</footer>
+
+<audio id="sound" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_2f7fa0eae1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Cursor Glow */
+const cursor=document.querySelector('.cursor');
+window.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';
+  cursor.style.top=e.clientY+'px';
+});
+
+/* Snow Engine */
+for(let i=0;i<160;i++){
+  let s=document.createElement('div');
+  s.className='snow';
+  s.innerHTML=Math.random()>.6?'❄':'✦';
+  s.style.left=Math.random()*100+'vw';
+  s.style.fontSize=(8+Math.random()*28)+'px';
+  s.style.animationDuration=(3+Math.random()*8)+'s';
+  document.body.appendChild(s);
+}
+
+/* Countdown */
+const target=new Date("Jan 1, 2027 00:00:00").getTime();
+setInterval(()=>{
+  let now=Date.now();
+  let diff=target-now;
+  d.innerText=Math.floor(diff/(1000*60*60*24));
+  h.innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  m.innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+  s.innerText=Math.floor((diff%(1000*60))/1000);
+},1000);
+
+/* Sound */
+function playSound(){
+  document.getElementById('sound').play();
+}
+</script>
+
+</body>
+</html>
